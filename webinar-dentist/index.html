@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تسجيل ورشة الظهور أمام الكاميرا | BOOM Formula®</title>
+<meta name="description" content="شاهد تسجيل ورشة الظهور أمام الكاميرا مع د. أمين حكيم: كيف يظهر الطبيب أمام الكاميرا بثقة ويحوّل المحتوى إلى حجوزات.">
+<meta property="og:title" content="تسجيل ورشة الظهور أمام الكاميرا">
+<meta property="og:description" content="فاتتك الورشة أو تبي تعيدها؟ التسجيل الكامل هنا.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://go.getboomai.com/webinar-dentist/">
+<link rel="canonical" href="https://go.getboomai.com/webinar-dentist/">
+<!-- لو الصفحة لازم تبقى للمسجلين بس وما تظهرش في جوجل، شيل التعليق من السطر الجاي -->
+<!-- <meta name="robots" content="noindex"> -->
+
+<script>
+/* =========================================================
+   الإعدادات: دي الحاجة الوحيدة اللي بتتعدل في الصفحة
+   كل القيم هنا تظهر لأي حد يفتح الصفحة، فمفيش فيها أسرار.
+   ممنوع تحط هنا: API key أو توكن أو رابط webhook.
+   ========================================================= */
+window.PAGE_CONFIG = {
+  GTM_ID:       "",   // مثال: "GTM-ABC1234"  (فاضي = الصفحة شغالة من غير تتبع)
+  YOUTUBE_ID:   "",   // مثال: "dQw4w9WgXcQ" من رابط الفيديو  (فاضي = تظهر رسالة "التسجيل قريباً")
+  CTA_URL:      "",   // رابط الحجز أو صفحة العرض على BOOM AI
+  CTA_TEXT:     "احجز مكالمتك مع فريق BOOM",
+  WHATSAPP_URL: "",   // مثال: "https://wa.me/2126XXXXXXXX"
+  FORM_URL:     ""    // اختياري: رابط فورم BOOM AI لو عايزين نضمّنه تحت الفيديو
+};
+</script>
+
+<script>
+/* ---------- 1) حفظ الـ UTM (أول زيارة + آخر زيارة) ---------- */
+(function () {
+  var KEYS = ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","gclid","fbclid"];
+  var qs = new URLSearchParams(location.search), now = {}, has = false;
+  KEYS.forEach(function (k) { var v = qs.get(k); if (v) { now[k] = v; has = true; } });
+  var first = null, last = null;
+  try {
+    first = JSON.parse(localStorage.getItem("boom_utm_first") || "null");
+    last  = JSON.parse(localStorage.getItem("boom_utm_last")  || "null");
+    if (has) {
+      if (!first) { first = now; localStorage.setItem("boom_utm_first", JSON.stringify(now)); }
+      last = now; localStorage.setItem("boom_utm_last", JSON.stringify(now));
+    }
+  } catch (e) { if (has) { first = first || now; last = now; } }
+  window.BOOM_UTM = { first: first || {}, last: last || {} };
+
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({
+    event: "boom_page_ready",
+    page_type: "webinar_replay",
+    first_utm_source:   (first || {}).utm_source   || "(direct)",
+    first_utm_campaign: (first || {}).utm_campaign || "(none)"
+  });
+})();
+
+/* ---------- 2) تحميل GTM لو الـ ID موجود ---------- */
+(function (w, d, id) {
+  if (!id) return;
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+  var j = d.createElement("script"); j.async = true;
+  j.src = "https://www.googletagmanager.com/gtm.js?id=" + id;
+  d.head.appendChild(j);
+})(window, document, window.PAGE_CONFIG.GTM_ID);
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0e1117; --panel:#161b24; --line:#262d3a;
+    --text:#f2f4f8; --muted:#9aa4b5; --accent:#f5b72f; --accent-ink:#1a1405;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--text);font-family:"Tajawal",system-ui,sans-serif;line-height:1.75;font-size:17px}
+  .wrap{max-width:880px;margin:0 auto;padding:28px 20px 64px}
+  header{display:flex;justify-content:space-between;align-items:center;margin-bottom:36px}
+  .brand{font-weight:800;letter-spacing:.3px}
+  .brand small{display:block;color:var(--muted);font-weight:500;font-size:13px}
+  .badge{display:inline-block;background:rgba(245,183,47,.12);color:var(--accent);border:1px solid rgba(245,183,47,.35);padding:4px 12px;border-radius:999px;font-size:14px;font-weight:700}
+  h1{font-size:clamp(30px,5.5vw,46px);line-height:1.25;margin:14px 0 10px;font-weight:800}
+  .lead{color:var(--muted);font-size:19px;margin:0 0 28px}
+  .video{position:relative;aspect-ratio:16/9;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .soon{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+  .soon strong{display:block;font-size:22px;margin-bottom:6px}
+  .soon span{color:var(--muted)}
+  section{margin-top:44px}
+  h2{font-size:24px;margin:0 0 16px}
+  ul.points{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+  ul.points li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+  ul.points b{color:var(--accent)}
+  .cta-box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;text-align:center}
+  .btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:800;text-decoration:none;padding:15px 30px;border-radius:12px;font-size:18px;margin-top:8px}
+  .btn:focus-visible,.help a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .help{margin-top:16px;color:var(--muted);font-size:15px}
+  .help a{color:var(--text)}
+  .form-frame{width:100%;min-height:620px;border:0;border-radius:var(--radius);background:#fff}
+  footer{margin-top:56px;color:var(--muted);font-size:13px;text-align:center}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">د. أمين حكيم<small>BOOM Formula®</small></div>
+    <span class="badge">التسجيل الكامل</span>
+  </header>
+
+  <span class="badge">ورشة · 90 دقيقة</span>
+  <h1>ورشة الظهور أمام الكاميرا</h1>
+  <p class="lead">فاتتك الورشة؟ أو حضرتها وتبي تعيدها؟ التسجيل الكامل هنا، شوفه على راحتك.</p>
+
+  <div class="video" id="video">
+    <div class="soon" id="video-soon">
+      <div><strong>التسجيل ينزل هنا قريب</strong><span>احفظ الرابط وارجع له.</span></div>
+    </div>
+  </div>
+
+  <!-- محاور الورشة: مسودة، تتأكد من د. أمين قبل النشر -->
+  <section>
+    <h2>وش بتطلع فيه من الورشة</h2>
+    <ul class="points">
+      <li><b>القصة:</b> ليش قصتك أهم من شهادتك قدام المريض.</li>
+      <li><b>هوك + قصة + دعوة:</b> بناء الفيديو القصير اللي يجيب رسائل.</li>
+      <li><b>الكاميرا:</b> الوقفة والصوت والنظر، بدون تكلّف.</li>
+      <li><b>دور المساعد:</b> كيف يصوّرك مساعدك وأنت في العيادة.</li>
+    </ul>
+  </section>
+
+  <section id="cta-section" hidden>
+    <div class="cta-box">
+      <h2>تبي تطبّقها على عيادتك؟</h2>
+      <a class="btn boom-link" id="cta" href="#" data-cta="main_cta">احجز</a>
+    </div>
+  </section>
+
+  <section id="form-section" hidden>
+    <h2>سجّل بياناتك</h2>
+    <iframe class="form-frame" id="boom-form" title="فورم التسجيل" loading="lazy"></iframe>
+  </section>
+
+  <p class="help" id="help" hidden>عندك مشكلة في التشغيل؟ <a class="boom-link" id="wa" href="#" data-cta="whatsapp_help">كلّمنا على الواتساب</a></p>
+
+  <footer>© Webkaram · BOOM Formula®</footer>
+</div>
+
+<script>
+(function () {
+  var C = window.PAGE_CONFIG, U = window.BOOM_UTM;
+  var attr = Object.assign({}, U.first, U.last); // آخر مصدر يكسب لو الاتنين موجودين
+
+  // يضيف الـ UTM لأي رابط رايح لـ BOOM AI أو للفورم (علشان المصدر ما يضيعش بين الدومينين)
+  function withUtm(url) {
+    if (!url) return url;
+    try {
+      var u = new URL(url, location.href);
+      if (u.hostname.indexOf("wa.me") > -1 || u.hostname.indexOf("whatsapp") > -1) return url; // واتساب بيشيل الـ UTM
+      Object.keys(attr).forEach(function (k) { if (!u.searchParams.has(k)) u.searchParams.set(k, attr[k]); });
+      return u.toString();
+    } catch (e) { return url; }
+  }
+
+  // الفيديو
+  if (C.YOUTUBE_ID) {
+    var f = document.createElement("iframe");
+    f.src = "https://www.youtube.com/embed/" + encodeURIComponent(C.YOUTUBE_ID) + "?enablejsapi=1&rel=0&modestbranding=1";
+    f.title = "تسجيل ورشة الظهور أمام الكاميرا";
+    f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    f.allowFullscreen = true;
+    document.getElementById("video-soon").remove();
+    document.getElementById("video").appendChild(f);
+  }
+
+  // زر الحجز
+  if (C.CTA_URL) {
+    var cta = document.getElementById("cta");
+    cta.href = withUtm(C.CTA_URL);
+    cta.textContent = C.CTA_TEXT;
+    document.getElementById("cta-section").hidden = false;
+  }
+
+  // واتساب المساعدة
+  if (C.WHATSAPP_URL) {
+    document.getElementById("wa").href = C.WHATSAPP_URL;
+    document.getElementById("help").hidden = false;
+  }
+
+  // فورم BOOM AI (اختياري)
+  if (C.FORM_URL) {
+    document.getElementById("boom-form").src = withUtm(C.FORM_URL);
+    document.getElementById("form-section").hidden = false;
+  }
+
+  // أحداث الضغط → GTM → GA4 / Google Ads / Meta
+  document.querySelectorAll(".boom-link").forEach(function (a) {
+    a.addEventListener("click", function () {
+      window.dataLayer.push({
+        event: "boom_cta_click",
+        cta_name: a.getAttribute("data-cta"),
+        link_url: a.href
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
